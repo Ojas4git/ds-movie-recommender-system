@@ -1,68 +1,107 @@
-# 🎬 Movie Recommendation System
+<div align="center">
 
-## 🌐 Live Demo
+# 🎬 CineMatch
 
-👉 https://ds-movie-recommender-system.streamlit.app
+**Explainable, content-based movie recommendations across 4,803 films**
 
----
+### [🚀 Open the live app](https://ds-movie-recommender-system.streamlit.app)
 
-## 📌 Project Overview
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-This project is a content-based movie recommendation system that suggests movies similar to a selected movie using machine learning techniques.
+<img src="cinematch-preview.png" alt="CineMatch showing recommendations for Inception with reasons" width="800">
 
----
-
-## 🚀 Features
-
-* Interactive web app built using Streamlit
-* Recommends top 5 similar movies
-* Uses content-based filtering
-* Clean and user-friendly UI
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-* Python
-* Pandas
-* Scikit-learn
-* Streamlit
+| Feature | Description |
+|---|---|
+| Taste profile | Combine up to five favourite films |
+| Explanations | Each suggestion shows the shared director, cast, themes or genres |
+| Tuning | Adjust how much plot, themes, genre, director, cast and rating matter |
+| Filters | Genre, release year and minimum rating |
+| Top rated | Weighted rating, so films with few votes do not dominate |
+| Compare | See how two films are similar, field by field |
+| Watchlist | Save films and download the list |
+| Insights | Genres, release years, ratings, budget and revenue |
+| Posters | Optional, using a free TMDB API key |
 
----
+## How it works
 
-## ⚙️ How It Works
+```mermaid
+flowchart LR
+    A[TMDB 5000] --> B[Cleaning]
+    B --> C[TF-IDF per field:<br>plot, themes, genre,<br>director, cast]
+    C --> D[Weighted cosine similarity]
+    D --> E[Blend with weighted rating]
+    E --> F[Recommendations and reasons]
+```
 
-1. Data preprocessing and feature engineering
-2. Combined features into a single "tags" column
-3. Text vectorization using CountVectorizer
-4. Cosine similarity to measure similarity between movies
-5. Recommends movies based on similarity scores
+## Evaluation
 
----
+Given one film in a series, how often do the other films appear in the top 10?
 
-## 📊 Example
+| Version | Recall@10 |
+|---|---:|
+| First version | 89% |
+| Current | 100% |
 
-**Input:** Spider-Man 3
-**Output:** Spider-Man, Avengers: Age of Ultron, Iron Man 2, Thor: The Dark World
+This is a small, hand-picked check on 12 series, not a measure of user satisfaction. Run it with `python evaluate.py`.
 
----
+## Bugs fixed from the first version
 
-## 📈 Key Insights
+- Row labels were used as row positions, so **2,148 of 4,806 films looked up a different film**.
+- The plot summary was discarded during preprocessing.
+- The director was extracted for only a small share of films.
+- Multi-word names were split into separate words.
 
-* Movies with similar genres, cast, and themes are grouped together
-* Content-based filtering works effectively without user data
-* Feature engineering plays a crucial role in recommendation systems
+## Run locally
 
----
+```bash
+git clone https://github.com/Ojas4git/DS-Movie-Recommender-System.git
+cd DS-Movie-Recommender-System
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## 🔮 Future Improvements
+For posters, create `.streamlit/secrets.toml` containing `TMDB_API_KEY = "your key"`. Do not commit this file.
 
-* Add movie posters using TMDB API
-* Improve recommendation accuracy using TF-IDF
-* Deploy with enhanced UI/UX
+To rebuild the data from the original TMDB files:
 
----
+```bash
+python build_data.py tmdb_5000_movies.csv tmdb_5000_credits.csv
+```
 
-## 💼 Author
+## Project structure
 
-Built as part of a Data Science learning journey 🚀
+```text
+├── .streamlit/config.toml
+├── app.py
+├── recommender.py
+├── evaluate.py
+├── build_data.py
+├── movies.csv
+├── movies-recommender-system.ipynb
+├── requirements.txt
+└── README.md
+```
+
+## Limitations
+
+- No user ratings, so taste is not learned from behaviour.
+- The data ends in 2017.
+- Field weights were chosen by judgement, not tuned.
+
+## Data source
+
+TMDB 5000 Movie Dataset. This product uses TMDB data but is not endorsed or certified by TMDB.
+
+## Author
+
+**Ojas Savkar**
+[GitHub](https://github.com/Ojas4git)
